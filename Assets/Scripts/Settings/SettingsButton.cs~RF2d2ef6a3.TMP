@@ -1,0 +1,21 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class SettingsButton : MonoBehaviour
+{
+    [SerializeField] GameObject settingsMenu;
+    [SerializeField] GameObject SoundButton;
+
+    private void Start()
+    {
+        ToogleSettingShow();
+        SoundButton.SetActive(PlayerManager.instance.IsSoundMute);
+    }
+
+
+    public void ToogleSoundMuted()
+    {
+        AudioManager.instance.SwitchMute();
+        SoundButton.SetActive(PlayerManager.instance.IsSoundMute);
+    }
+}

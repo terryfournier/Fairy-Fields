@@ -1,0 +1,133 @@
+using UnityEngine;
+using TMPro;
+using UnityEngine.UIElements;
+
+public class SiloScript : Buildings
+{
+    public GameObject upgrade;
+
+    public Sprite[] siloSpritesUpgrade1;
+    public Sprite[] siloSpritesUpgrade2;
+
+    public Sprite[] siloLight;
+    public Sprite[] siloLight2;
+    public Sprite[] siloLight3;
+
+    public Sprite[] tempSprites;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        level = 1;
+        cost[0] = 50;
+        cost[1] = 125;
+        cost[2] = 250;
+
+    }
+
+    private void OnMouseEnter()
+    {
+        UIHook hook = GetComponent<UIHook>();
+        upgrade.GetComponent<UpgradeButton>().building = this;
+        hook.uiElement = upgrade;
+
+
+        var go = hook.HookUIElement();
+        transform.position = Vector3.down * 20;
+
+        switch (level)
+        {
+            case 1:
+                int childCount = this.transform.childCount;
+
+                tempSprites = new Sprite[childCount];
+
+                for (int i = 0; i < childCount; i++)
+                {
+                    var child = this.transform.GetChild(i);
+
+                    tempSprites[i] = child.GetComponent<SpriteRenderer>().sprite;
+
+                    child.GetComponent<SpriteRenderer>().sprite = siloLight[i];
+                }
+                break;
+            case 2:
+                childCount = this.transform.childCount;
+
+                tempSprites = new Sprite[childCount];
+
+                for (int i = 0; i < childCount; i++)
+                {
+                    var child = this.transform.GetChild(i);
+
+                    tempSprites[i] = child.GetComponent<SpriteRenderer>().sprite;
+
+                    child.GetComponent<SpriteRenderer>().sprite = siloLight2[i];
+                }
+
+                break;
+            case 3:
+                childCount = this.transform.childCount;
+
+                tempSprites = new Sprite[childCount];
+
+                for (int i = 0; i < childCount; i++)
+                {
+                    var child = this.transform.GetChild(i);
+
+                    tempSprites[i] = child.GetComponent<SpriteRenderer>().sprite;
+
+                    child.GetComponent<SpriteRenderer>().sprite = siloLight3[i];
+                }
+                break;
+            default:
+                Debug.Log("BAD LEVEL UPGRADE IN SILO UPGRADE");
+                break;
+
+        }
+    }
+
+    public override void Upgrade()
+    {
+        PlayerManager playerManager = GetComponent<PlayerManager>();
+        switch (level)
+        {
+            case 1:
+                if (playerManager.DragonScale >= cost[level])
+                {
+                    playerManager.DragonScale -= cost[level];
+                    level++;
+
+                    int childCount = this.transform.childCount;
+
+                    for (int i = 0; i < childCount; i++)
+                    {
+                        var child = this.transform.GetChild(i);
+
+                        child.GetComponent<SpriteRenderer>().sprite = siloSpritesUpgrade1[i];
+                    }
+                }
+                break;
+            case 2:
+                if (playerManager.DragonScale >= cost[level])
+                {
+                    playerManager.DragonScale -= cost[level];
+                    level++;
+
+                    int childCount = this.transform.childCount;
+
+                    for (int i = 0; i < childCount; i++)
+                    {
+                        var child = this.transform.GetChild(i);
+
+                        child.GetComponent<SpriteRenderer>().sprite = siloSpritesUpgrade2[i];
+                    }
+                }
+                break;
+            default:
+                Debug.Log("BAD LEVEL UPGRADE IN SILO UPGRADE");
+                break;
+        }
+    }
+
+
+}

@@ -1,0 +1,256 @@
+using System;
+using Unity.VisualScripting;
+using UnityEditor;
+using UnityEditor.Tilemaps;
+using UnityEngine;
+
+
+public class BuildTile : MonoBehaviour
+{
+    public SpriteRenderer spriteRenderer;
+    [SerializeField] GameObject highlight;
+
+    public SpriteContainer spriteContainer;
+
+    [SerializeReference] public buildmode script;
+
+    public Camera cam;
+
+    private BoxCollider2D box;
+
+    public bool isCollide;
+
+    public GameObject gridContainer;
+
+    public Vector2 pos;
+    public BuildGridManager gridRef;
+
+    public ScriptableObject[] monoBehaviours;
+
+    public GameObject upgradeButton;
+
+    public GameObject fieldPrefab;
+
+    [SerializeField] Sprite[] siloSpritesUpgrade1;
+    [SerializeField] Sprite[] siloSpritesUpgrade2;
+
+    [SerializeField] Sprite[] alambicSpritesUpgrade1;
+    [SerializeField] Sprite[] alambicSpritesUpgrade2;
+
+    [SerializeField] Sprite[] HouseSpritesUpgrade1;
+    [SerializeField] Sprite[] HouseSpritesUpgrade2; 
+    
+    [SerializeField] Sprite[] StorageSpritesUpgrade1;
+    [SerializeField] Sprite[] StorageSpritesUpgrade2;
+
+
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        highlight.SetActive(true);
+    }
+
+    void Update()
+    {
+        float camWidth = cam.orthographicSize * cam.aspect;
+        float camHeight = cam.orthographicSize;
+
+        if (this.transform.position.x > cam.transform.position.x - camWidth || this.transform.position.x < cam.transform.position.x + camWidth
+            || this.transform.position.y > cam.transform.position.x - camHeight || this.transform.position.y < cam.transform.position.y + camHeight)
+        {
+            this.spriteRenderer.enabled = true;
+            if (script.isBuilding)
+            {
+                highlight.SetActive(true);
+            }
+            else
+            {
+                highlight.SetActive(false);
+            }
+        }
+        else
+        {
+            this.spriteRenderer.enabled = false;
+        }
+
+
+    }
+
+
+    private void OnMouseEnter()
+    {
+
+        if (script.isBuilding)
+        {
+            int width = 0;
+            int height = 0;
+
+            BuildTile[] buildTiles = new BuildTile[0];
+            int x = 0;
+
+            GameObject tempObject = null;
+
+            BoxCollider2D boxCollider = null;
+
+
+            switch (script.wantedBuilding)
+            {
+                case building.ALAMBIC:
+                    width = 2;
+                    height = 2;
+
+
+                    Debug.Log(gameObject.transform.localPosition.x + " " + gameObject.transform.localPosition.y);
+                    tempObject = new GameObject();
+                    tempObject.transform.position = new Vector3(transform.position.x, transform.position.y, 0);
+                    tempObject.name = "Alambic";
+                    tempObject.transform.parent = gridContainer.transform;
+
+                    boxCollider = tempObject.AddComponent<BoxCollider2D>();
+                    boxCollider.transform.position = new Vector3(transform.position.x + 0.65f, transform.position.y + 0.65f, 0);
+                    boxCollider.size = new Vector2(width * 1.28f, height * 1.28f);
+
+                    tempObject.AddComponent<AlambicUpgrade>();
+                    tempObject.AddComponent<UIHook>();
+
+
+
+                    for (int j = 0; j < height; j++)
+                    {
+                        for (int i = 0; i < width; i++)
+                        {
+                            x++;
+
+                            Array.Resize(ref buildTiles, x);
+                            buildTiles[x - 1] = gridRef.gridObjects[i + (int)pos.x, (int)pos.y - j];
+
+
+                        }
+                    }
+
+                    BuildingCreation.Alambic(buildTiles, spriteContainer.spritesAlambic, tempObject);
+                    break;
+                case building.HOUSE:
+                    width = 3;
+                    height = 2;
+
+                    tempObject = new GameObject();
+                    tempObject.transform.position = new Vector3(gameObject.transform.position.x, gameObject.transform.position.y, 0);
+                    tempObject.name = "House";
+                    tempObject.transform.parent = gridContainer.transform;
+
+                    boxCollider = tempObject.AddComponent<BoxCollider2D>();
+                    boxCollider.transform.position = new Vector3(transform.position.x + 1.25f, transform.position.y + 0.65f, 0);
+
+
+                    boxCollider.size = new Vector2(width * 1.28f, height * 1.28f);
+
+
+                    tempObject.AddComponent<HouseUpgrade>();
+                    tempObject.AddComponent<UIHook>();
+
+                    for (int j = 0; j < height; j++)
+                    {
+                        for (int i = 0; i < width; i++)
+                        {
+                            x++;
+
+
+                            Array.Resize(ref buildTiles, x);
+                            buildTiles[x - 1] = gridRef.gridObjects[i + (int)pos.x, (int)pos.y - j];
+
+
+                        }
+                    }
+
+                    BuildingCreation.House(buildTiles, spriteContainer.spritesHouse, tempObject);
+                    break;
+                case building.SILO:
+                    width = 2;
+                    height = 2;
+
+                    tempObject = new GameObject();
+                    tempObject.transform.position = new Vector3(gameObject.transform.position.x, gameObject.transform.position.y, 0);
+                    tempObject.name = "Silo";
+                    tempObject.transform.parent = gridContainer.transform;
+
+                    boxCollider = tempObject.AddComponent<BoxCollider2D>();
+                    boxCollider.transform.position = new Vector3(transform.position.x + 0.65f, transform.position.y + 0.65f, 0);
+                    boxCollider.size = new Vector2(width * 1.28f, height * 1.28f);
+
+
+                    tempObject.AddComponent<SiloScript>();
+                    tempObject.AddComponent<UIHook>();
+
+                    for (int j = 0; j < height; j++)
+                    {
+                        for (int i = 0; i < width; i++)
+                        {
+                            x++;
+
+
+                            Array.Resize(ref buildTiles, x);
+                            buildTiles[x - 1] = gridRef.gridObjects[i + (int)pos.x, (int)pos.y - j];
+
+
+                        }
+                    }
+
+                    BuildingCreation.Storage(buildTiles, spriteContainer.spritesSilo, tempObject);
+                    break;
+                case building.STORAGE:
+                    width = 2;
+                    height = 3;
+
+                    tempObject = new GameObject();
+                    tempObject.transform.position = new Vector3(gameObject.transform.position.x, gameObject.transform.position.y, 0);
+                    tempObject.name = "Storage";
+                    tempObject.transform.parent = gridContainer.transform;
+
+                    boxCollider = tempObject.AddComponent<BoxCollider2D>();
+                    boxCollider.transform.position = new Vector3(transform.position.x + 0.65f, transform.position.y + 1.25f, 0);
+                    boxCollider.size = new Vector2(width * 1.28f, height * 1.28f);
+
+                    tempObject.AddComponent<SiloScript>();
+                    tempObject.AddComponent<UIHook>();
+
+                    for (int j = 0; j < height; j++)
+                    {
+                        for (int i = 0; i < width; i++)
+                        {
+                            x++;
+
+
+                            Array.Resize(ref buildTiles, x);
+                            buildTiles[x - 1] = gridRef.gridObjects[i + (int)pos.x, (int)pos.y - j];
+
+
+                        }
+                    }
+
+                    BuildingCreation.Storage(buildTiles, spriteContainer.spritesStorage, tempObject);
+                    break;
+                case building.FIELD:
+
+                    var newField = Instantiate(fieldPrefab, this.transform.position, Quaternion.identity);
+                    this.tag = "Builded";
+
+                    newField.transform.parent = this.transform;
+                    break;
+                default:
+                    break;
+            }
+
+            script.isBuilding = false;
+        }
+
+    }
+
+    private void OnMouseExit()
+    {
+        isCollide = false;
+    }
+}
+
+

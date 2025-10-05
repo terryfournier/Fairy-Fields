@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34fbb0617e8bf36449715746c299da2e, type: 3}
+  m_Name: Silo
+  m_EditorClassIdentifier: 
+  displayName: Silo
+  buildMenuAnimationSprites:
+  - {fileID: -4575786977761864795, guid: e5a8a1fee27d55646b0add05d260b6a2, type: 3}
+  - {fileID: -2420832125226082921, guid: 8be02880c26b37347a976a3452d55139, type: 3}
+  - {fileID: -4489236201549846969, guid: 370ad1b032c1515409f744c82ca4ed03, type: 3}
+  cost: 100
+  level: 1
+  maxQuantity: 1
+  enumValue: 2
+  placeOnce: 1

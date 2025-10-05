@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8968843049663950601
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1287795055002014483}
+  - component: {fileID: 5587199023062487671}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 7250588514170254948, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1287795055002014483
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8968843049663950601}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5587199023062487671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8968843049663950601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3659e4e2b8d5d654591ad873d9804067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sounds:
+    _serializedList:
+    - Key: Interact_Building
+      Value: {fileID: 8300000, guid: 848020c79a1eadf4988b70ff00194e31, type: 3}
+    - Key: Interact_Crop
+      Value: {fileID: 8300000, guid: 62c5e6eca0ab7ff4389d2cf309efa638, type: 3}
+    - Key: Interact_Farmland_0
+      Value: {fileID: 8300000, guid: 54af6af57a31aab478b11aeefdd7c4a8, type: 3}
+    - Key: Interact_Farmland_1
+      Value: {fileID: 8300000, guid: df13832e99376ee47b8ed486e9647096, type: 3}
+    - Key: Interact_Farmland_2
+      Value: {fileID: 8300000, guid: 1ba943677ea18274fbbc5b6af133b5c3, type: 3}
+    - Key: Interact_Farmland_3
+      Value: {fileID: 8300000, guid: 15ad6dd70664fbc488812f53b59eefe7, type: 3}
+    - Key: Interact_Farmland_4
+      Value: {fileID: 8300000, guid: ffd27750cc403a743ba947021ab23334, type: 3}
+    - Key: Interact_Farmland_5
+      Value: {fileID: 8300000, guid: f3fb4d6e1939b5149a6b84b529845f68, type: 3}
+    - Key: Interact_Stone_0
+      Value: {fileID: 8300000, guid: 7a80151737cd41944ba807ce4f2f8901, type: 3}
+    - Key: Interact_Stone_1
+      Value: {fileID: 8300000, guid: 614c624e03bc4d148a571fb52dbfccbc, type: 3}
+    - Key: Interact_Stone_2
+      Value: {fileID: 8300000, guid: 517511d946faed14f8cb4ed5fe10f67a, type: 3}
+    - Key: Interact_Stone_3
+      Value: {fileID: 8300000, guid: 4a096b19d01d41a4994904a1c2e04a51, type: 3}
+    - Key: Interact_Stone_4
+      Value: {fileID: 8300000, guid: 0c4206bc6b08b154b906cd122831f145, type: 3}
+    - Key: Interact_Stone_5
+      Value: {fileID: 8300000, guid: c515bdd46173e29459b44f9bde7d73d4, type: 3}
+    - Key: Interact_Tree_0
+      Value: {fileID: 8300000, guid: 6934f1ab385896a4aaef880137e12139, type: 3}
+    - Key: Interact_Tree_1
+      Value: {fileID: 8300000, guid: 483c7d221a41047409aa1884d191b7b9, type: 3}
+    - Key: Interact_Tree_2
+      Value: {fileID: 8300000, guid: 5924579f2fd7c8a43a3be740ab4c1a69, type: 3}
+    - Key: Interact_Tree_3
+      Value: {fileID: 8300000, guid: f91020fa85938ca4f90cc346886330f7, type: 3}
+    - Key: Interact_Tree_4
+      Value: {fileID: 8300000, guid: fa407a9055f901f4da0f01dc6e3c1888, type: 3}
+    - Key: Interact_Tree_5
+      Value: {fileID: 8300000, guid: f60914bc82b0d194faa2ef13d27c5a75, type: 3}
+    - Key: Landscape_Plow
+      Value: {fileID: 8300000, guid: c283034eb3fc1b04a8961040db8a6516, type: 3}
+    - Key: Landscape_Planting
+      Value: {fileID: 8300000, guid: 34d496985ab738549a035221b9f079e2, type: 3}
+    - Key: Landscape_Rock
+      Value: {fileID: 8300000, guid: 5e5b02761e56b714aa1ac2b1fef08296, type: 3}
+    - Key: Landscape_Tree
+      Value: {fileID: 8300000, guid: 8806523351ef8a24bbf7a64a99d9c126, type: 3}
+    - Key: QOL_Brew_Loop
+      Value: {fileID: 8300000, guid: 1de62fe9e3164d649ad61e1702787924, type: 3}
+    - Key: QOL_Brew_Finish
+      Value: {fileID: 8300000, guid: 2525da4fb0e0737419095402e1480aac, type: 3}
+    - Key: QOL_Gameplay_Coin
+      Value: {fileID: 8300000, guid: 98974cd6a12cf914184e14f1ad9a7ce6, type: 3}
+    - Key: QOL_Gameplay_Enter
+      Value: {fileID: 8300000, guid: 6cf0edea1ba80944ea446b43fd0dd511, type: 3}
+    - Key: QOL_Gameplay_Exit
+      Value: {fileID: 8300000, guid: c1e397aa70669c74ea7d9b898fdc5898, type: 3}
+    - Key: QOL_Gameplay_Upgrade
+      Value: {fileID: 8300000, guid: 84ecb3b4a4b4a1e40a81bee99c07effe, type: 3}
+    - Key: QOL_Gameplay_Collect
+      Value: {fileID: 8300000, guid: 13c5d0e8678429741b737d8364a086bf, type: 3}
+    - Key: QOL_UI_Inventory_Open
+      Value: {fileID: 8300000, guid: c75a98c967ccc4b4192cc2c4475e511b, type: 3}
+    - Key: QOL_UI_Inventory_Close
+      Value: {fileID: 8300000, guid: 7a02e3d49485ec848837d4d3b4394127, type: 3}
+    - Key: QOL_UI_Click
+      Value: {fileID: 8300000, guid: 426f3c587bd17c14a81e01aca849e2d2, type: 3}
+    - Key: QOL_UI_Exit
+      Value: {fileID: 8300000, guid: f256daf3e4c9a9647b96cda6e1555e21, type: 3}
+    - Key: QOL_UI_Fail
+      Value: {fileID: 8300000, guid: 4040761467653fe4ab64fe8ea98bd96e, type: 3}
+    - Key: QOL_UI_Success
+      Value: {fileID: 8300000, guid: 9caa3ce58646dac4abedfaeef02616a9, type: 3}
+  gategory:
+    _serializedList:
+    - Key: Interact_Farmland
+      Value:
+      - Interact_Farmland_0
+      - Interact_Farmland_1
+      - Interact_Farmland_2
+      - Interact_Farmland_3
+      - Interact_Farmland_4
+      - Interact_Farmland_5
+    - Key: Interact_Stone
+      Value:
+      - Interact_Stone_0
+      - Interact_Stone_1
+      - Interact_Stone_2
+      - Interact_Stone_3
+      - Interact_Stone_4
+      - Interact_Stone_5
+    - Key: Interact_Tree
+      Value:
+      - Interact_Tree_0
+      - Interact_Tree_1
+      - Interact_Tree_2
+      - Interact_Tree_3
+      - Interact_Tree_4
+      - Interact_Tree_5
+  musics:
+  - {fileID: 8300000, guid: 06652a09eb7712a40b8bf631c928a947, type: 3}
+  - {fileID: 8300000, guid: 297ec1c099abd7f4d8da65175bcc1a30, type: 3}
+  - {fileID: 8300000, guid: 4abd9554fc36eb34ea68653945309a4d, type: 3}

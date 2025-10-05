@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b63069d689c193e45b27ec0ed0819923, type: 3}
+  m_Name: Mandragore
+  m_EditorClassIdentifier: 
+  sproutName: Mandragore
+  growthDuration: 300
+  xpWon: 10
+  drops:
+  - {fileID: 11400000, guid: db95964676f88974e82a15b807102b7b, type: 2}
+  - {fileID: 11400000, guid: cef23a3625384684394cd44a6695aecc, type: 2}
+  dropSprites:
+  - {fileID: 1766798405741338753, guid: ca74ae6df5a24a04ba88995d8e87fb0c, type: 3}
+  - {fileID: 7926430782056568238, guid: 1827b95faf45fc94da7eb23500805553, type: 3}
+  animatorController: {fileID: 9100000, guid: 3a3651f48457115468164762b1e4d0a6, type: 2}

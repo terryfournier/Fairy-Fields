@@ -1,0 +1,14 @@
+using System.Collections.Generic;
+using UnityEditor.Animations;
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "SO_Sprout", menuName = "Scriptable Objects/SO_Sprout")]
+public class SO_Sprout : ScriptableObject
+{
+    public string sproutName;
+    public float growthDuration;
+    public List<Sprite> sprites;
+    public List<Item> drops;
+    public List<Sprite> dropSprites;
+    public AnimatorController animatorController;
+}

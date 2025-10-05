@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 892aa4b18be30f741b4272478a9f7fac, type: 3}
+  m_Name: Craft_3_4
+  m_EditorClassIdentifier: 
+  craftName: Craft_3_4
+  itemCrafted: {fileID: 11400000, guid: ae1620797dfcc214493ba8ee404c1908, type: 2}
+  alambicLevel: 2
+  craftDuration: 60
+  uiSprite: {fileID: -4592854847177415028, guid: 36b59eeb0a3f93945a2708515090bdcf, type: 3}
+  itemUsed:
+  - {fileID: 11400000, guid: 469afa0fffdec3b469fe2a922b9d88fb, type: 2}
+  - {fileID: 11400000, guid: b44a08591cb19824c9fc8f0f54686bb4, type: 2}
+  xpWon: 20

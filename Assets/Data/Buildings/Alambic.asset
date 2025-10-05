@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34fbb0617e8bf36449715746c299da2e, type: 3}
+  m_Name: Alambic
+  m_EditorClassIdentifier: 
+  displayName: Alambic
+  buildMenuAnimationSprites:
+  - {fileID: -4642184049511551542, guid: 0e7f369114aa01244b327bd156575105, type: 3}
+  - {fileID: 7593487768616637783, guid: 94106960ba20ac14b8b4811f4aa65e8b, type: 3}
+  - {fileID: -3669417988614322591, guid: 4f11e77c5d42208458f13dc5a845a547, type: 3}
+  cost: 250
+  level: 1
+  maxQuantity: 1
+  enumValue: 0
+  placeOnce: 1

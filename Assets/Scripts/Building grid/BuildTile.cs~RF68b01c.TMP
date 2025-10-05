@@ -1,0 +1,180 @@
+using System;
+using Unity.VisualScripting;
+using UnityEditor.Tilemaps;
+using UnityEngine;
+
+
+public class BuildTile : MonoBehaviour
+{
+    public SpriteRenderer spriteRenderer;
+    [SerializeField] GameObject highlight;
+    
+    public SpriteContainer spriteContainer;
+
+    [SerializeReference] public buildmode script;
+
+    public Camera cam;
+
+    private BoxCollider2D box;
+
+    public bool isCollide;
+
+    public GameObject gridContainer;
+
+    public Vector2 pos;
+    public BuildGridManager gridRef;
+
+
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        highlight.SetActive(true);
+    }
+
+    void Update()
+    {
+        float camWidth = cam.orthographicSize * cam.aspect;
+        float camHeight = cam.orthographicSize;
+
+        if (this.transform.position.x > cam.transform.position.x - camWidth || this.transform.position.x < cam.transform.position.x + camWidth
+            || this.transform.position.y > cam.transform.position.x - camHeight || this.transform.position.y < cam.transform.position.y + camHeight)
+        {
+            this.spriteRenderer.enabled = true;
+            if (script.isBuilding)
+            {
+                highlight.SetActive(true);
+            }
+            else
+            {
+                highlight.SetActive(false);
+            }
+        }
+        else
+        {
+            this.spriteRenderer.enabled = false;
+        }
+
+
+    }
+
+
+    private void OnMouseEnter()
+    {
+
+        if (script.isBuilding)
+        {
+            int width = 0;
+            int height = 0;
+
+            BuildTile[] buildTiles = new BuildTile[0];
+            int x = 0;
+
+            GameObject tempObject = null;
+
+
+            switch (script.wantedBuilding)
+            {
+                case building.ALAMBIC:
+                    width = 2;
+                    height = 2;
+
+                    tempObject = new GameObject();
+                    tempObject.transform.position = new Vector3(pos.x, pos.y, 0);
+                    tempObject.name = "Alambic";
+                    tempObject.transform.parent = gridContainer.transform;
+
+
+
+                    for (int j = 0; j < height; j++)
+                    {
+                        for (int i = 0; i < width; i++)
+                        {
+                            x++;
+
+                            Array.Resize(ref buildTiles, x);
+                            buildTiles[x - 1] = gridRef.gridObjects[i + (int)pos.x,(int)pos.y - j];
+
+                            
+                        }
+                    }
+
+                    BuildingCreation.Alambic(buildTiles, spriteContainer.spritesAlambic, tempObject);
+                    break;
+                case building.HOUSE:
+                    width = 3;
+                    height = 2;
+
+                    for (int j = 0; j < height; j++)
+                    {
+                        for (int i = 0; i < width; i++)
+                        {
+                            x++;
+
+
+                            Array.Resize(ref buildTiles, x);
+                            buildTiles[x - 1] = gridRef.gridObjects[i + (int)pos.x, (int)pos.y - j];
+
+
+                        }
+                    }
+
+                    BuildingCreation.House(buildTiles, spriteContainer.spritesHouse, tempObject);
+                    break;
+                case building.SILO:
+                    width = 2;
+                    height = 2;
+
+                    for (int j = 0; j < height; j++)
+                    {
+                        for (int i = 0; i < width; i++)
+                        {
+                            x++;
+
+
+                            Array.Resize(ref buildTiles, x);
+                            buildTiles[x - 1] = gridRef.gridObjects[i + (int)pos.x, (int)pos.y - j];
+
+
+                        }
+                    }
+
+                    BuildingCreation.Storage(buildTiles, spriteContainer.spritesSilo);
+                    break;
+                case building.STORAGE:
+                    width = 2;
+                    height = 3;
+
+                    for (int j = 0; j < height; j++)
+                    {
+                        for (int i = 0; i < width; i++)
+                        {
+                            x++;
+
+
+                            Array.Resize(ref buildTiles, x);
+                            buildTiles[x - 1] = gridRef.gridObjects[i + (int)pos.x, (int)pos.y - j];
+
+
+                        }
+                    }
+
+                    BuildingCreation.Storage(buildTiles, spriteContainer.spritesStorage);
+                    break;
+                case building.FIELD:
+                    isCollide = true;
+                    break;
+                default:
+                    break;
+            }
+        }
+
+    }
+
+    private void OnMouseExit()
+    {
+        isCollide = false;
+    }
+}
+
+

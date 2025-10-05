@@ -1,0 +1,220 @@
+using JetBrains.Annotations;
+using System;
+using System.Collections.Generic;
+using TMPro;
+using TMPro.Examples;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class Sprout : MonoBehaviour
+{
+    // It is used to control the position of the progress bar.
+    [SerializeField] private float progressBarDeltaPosition;
+
+    // It is likely used to control the appearance of the object.
+    private SpriteRenderer spriteRenderer;
+
+    // It is likely used to store data related to the sprout.
+    private SO_Sprout sprout;
+
+    // It is likely used to track the start time of some process or event.
+    private DateTime startDateTime;
+
+    // It is likely used to store a reference to a UI element.
+    private GameObject uiElement;
+
+    // It indicates whether the object is seeded or not.
+    public bool isSeeded = false;
+
+    // It indicates whether the growth of the object is finished or not.
+    public bool isGrowthFinished = false;
+
+    // It indicates whether the progress bar is currently being drawn or not.
+    public bool isDrowProgressBar = false;
+
+    public bool dropIsDraw = false;
+    public float dropDrawTime = 2;
+    public float dropTimer = 0;
+
+    // Called when the script is initialized.
+    // This function is used to set up the initial state of the object.
+    private void Start()
+    {
+        // Get a reference to the SpriteRenderer component attached to the transform of this object.
+        // This component is likely used to control the appearance of the object.
+        spriteRenderer = transform.GetComponent<SpriteRenderer>();
+    }
+
+    // Called every frame.
+    // This function is used to update the state of the object.
+    private void Update()
+    {
+        // Check if the progress bar should be drawn and if the object is seeded.
+        if (isDrowProgressBar && isSeeded)
+        {
+            // Update the progress bar.
+            UpdateProgressBar();
+        }
+
+        // Check if the object is not seeded or if its growth is finished.
+        // If either condition is true, exit the function early.
+        if (!isSeeded || isGrowthFinished) { return; }
+
+        // Update the current stage of the object's growth.
+        UpdateStape();
+    }
+
+    // Plants a seed in the object.
+    // This function is used to initialize the growth process.
+    public void PlantSeed(SO_Seed _seed)
+    {
+        // Check if the object is already seeded.
+        // If it is, exit the function early.
+        if (isSeeded) { return; }
+
+        // Set the seeded flag to true.
+        isSeeded = true;
+
+        // Set the growth finished flag to false.
+        isGrowthFinished = false;
+
+        // Set the sprout data to the one provided by the seed.
+        sprout = _seed.sprout;
+
+        // Record the current date and time as the start of the growth process.
+        startDateTime = DateTime.Now;
+
+        // Set the sprite of the object to the first sprite of the sprout.
+        spriteRenderer.sprite = sprout.sprites[0];
+    }
+
+    // Harvests the plant.
+    // This function is used to reset the object's state after the growth process is complete.
+    public void HarvestPlante()
+    {
+        // Check if the object is not seeded or if its growth is not finished.
+        // If either condition is true, exit the function early.
+        if (!isSeeded || !isGrowthFinished) { return; }
+
+        if (!PlayerManager.instance.IsEnoughtPlace(2)) { return; }
+
+        int drop01 = UnityEngine.Random.Range(0, 2);
+        int drop02 = UnityEngine.Random.Range(0, 2);
+
+        PlayerManager.instance.AddItems(sprout.drops[drop01], 1);
+        PlayerManager.instance.AddItems(sprout.drops[drop01], 2);
+
+        UIHook[] uiHook = GetComponents<UIHook>();
+
+        GameObject uiElement = uiHook[1].HookUIElement();
+        uiElement.transform.position = transform.position;
+        uiElement.GetComponent<Image>().sprite = sprout.dropSprites[drop01];
+
+        // Remove the sprite from the object.
+        spriteRenderer.sprite = null;
+
+        // Set the seeded flag to false.
+        isSeeded = false;
+
+        // Reset the sprout data to null.
+        sprout = null;
+    }
+
+    // Updates the current stage of the plant's growth.
+    // This function is used to animate the growth process.
+    private void UpdateStape()
+    {
+        // Calculate the time that has passed since the growth process started.
+        TimeSpan timePass = DateTime.Now - startDateTime;
+
+        // Check if the growth process is complete.
+        if (timePass.TotalSeconds >= sprout.growthDuration)
+        {
+            // Set the growth finished flag to true.
+            isGrowthFinished = true;
+
+            // Check if the sprite is already set to the final sprite.
+            // If it is, exit the function early.
+            if (spriteRenderer.sprite == sprout.sprites[sprout.sprites.Count - 1]) { return; }
+
+            // Set the sprite to the final sprite.
+            spriteRenderer.sprite = sprout.sprites[sprout.sprites.Count - 1];
+        }
+        else
+        {
+            // Calculate the current stage of the growth process.
+            int stape = (int)(timePass.TotalSeconds / (sprout.growthDuration / (sprout.sprites.Count - 1)));
+
+            // Set the sprite to the sprite corresponding to the current stage.
+            spriteRenderer.sprite = sprout.sprites[stape];
+        }
+    }
+
+    // Updates the progress bar.
+    // This function is used to display the progress of the growth process.
+    private void UpdateProgressBar()
+    {
+        // Calculate the time that has passed since the growth process started.
+        TimeSpan timePass = DateTime.Now - startDateTime;
+
+        // Calculate the progress bar value as a fraction of the total growth duration.
+        float progressBarValue = (float)(timePass).TotalSeconds / (float)sprout.growthDuration;
+
+        // Check if the progress bar value is within the valid range (0 to 1).
+        if (progressBarValue <= 1)
+        {
+            // Update the progress bar value.
+            uiElement.GetComponent<Slider>().value = progressBarValue;
+
+            // Calculate the minutes and seconds remaining until the growth process is complete.
+            int minute = (int)(timePass.TotalSeconds / 60);
+            int second = (int)(timePass.TotalSeconds % 60);
+
+            // Get the text component of the UI element.
+            TMP_Text text = uiElement.GetComponentInChildren<TMP_Text>();
+
+            // Calculate the time remaining until the growth process is complete.
+            TimeSpan ts = TimeSpan.FromSeconds(sprout.growthDuration + 1 - timePass.TotalSeconds);
+
+            // Update the text to display the remaining time in the format "MM:SS".
+            text.SetText(string.Format("{0:00}:{1:00}", (int)ts.TotalMinutes, (int)ts.Seconds));
+        }
+        else
+        {
+            // If the progress bar value exceeds 1, disable the display of the progress bar.
+            DisableDisplayProgressBar();
+        }
+    }
+
+    // Enables the display of the progress bar.
+    // This function is used to show the progress bar on the UI.
+    public void EnableDisplayProgressBar()
+    {
+        // Set the flag to indicate that the progress bar should be drawn.
+        isDrowProgressBar = true;
+
+        // Get the UIHook component attached to this object.
+        UIHook uiHook = GetComponent<UIHook>();
+
+        // Hook a UI element using the UIHook component.
+        uiElement = uiHook.HookUIElement();
+
+        // Set the position of the UI element based on the camera's view.
+        uiElement.transform.position = Camera.main.WorldToScreenPoint(transform.position) + Vector3.down * progressBarDeltaPosition;
+
+        // Update the current stage of the growth process.
+        UpdateStape();
+    }
+
+    // Disables the display of the progress bar.
+    // This function is used to hide the progress bar on the UI.
+    public void DisableDisplayProgressBar()
+    {
+        // Set the flag to indicate that the progress bar should not be drawn.
+        isDrowProgressBar = false;
+
+        // Unhook the UI element using the UIHook component.
+        GetComponent<UIHook>().UnhookUIElement();
+    }
+}

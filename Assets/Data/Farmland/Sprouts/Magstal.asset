@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b63069d689c193e45b27ec0ed0819923, type: 3}
+  m_Name: Magstal
+  m_EditorClassIdentifier: 
+  sproutName: Magstal
+  growthDuration: 900
+  xpWon: 20
+  drops:
+  - {fileID: 11400000, guid: 06b4208bf4932c649b2d354bed91bc3c, type: 2}
+  - {fileID: 11400000, guid: b44a08591cb19824c9fc8f0f54686bb4, type: 2}
+  dropSprites:
+  - {fileID: 2821933478785301479, guid: 4243f1c184e819c449dca9c7eb3517f6, type: 3}
+  - {fileID: -7108464958978569772, guid: 3045ae82a4eeb7e4f8136aed06d11a9c, type: 3}
+  animatorController: {fileID: 9100000, guid: 6ea3666e745c4304985c640e3ca08a12, type: 2}

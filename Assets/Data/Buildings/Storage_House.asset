@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34fbb0617e8bf36449715746c299da2e, type: 3}
+  m_Name: Storage_House
+  m_EditorClassIdentifier: 
+  displayName: Storage
+  buildMenuAnimationSprites:
+  - {fileID: 8216167264513134274, guid: e548675084428404db9b4dea826fc4d4, type: 3}
+  - {fileID: -2334740631113902680, guid: ff6c4aba1951de742846603f19c84a61, type: 3}
+  - {fileID: 309511889743551468, guid: 0071c98d8c5d64c479c5ae7e07a5294d, type: 3}
+  cost: 700
+  level: 1
+  maxQuantity: 1
+  enumValue: 3
+  placeOnce: 1
